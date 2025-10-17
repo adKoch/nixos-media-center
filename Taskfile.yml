@@ -1,0 +1,37 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Build the NixOS configuration
+    cmd: nix build .#nixosConfigurations.media-center.config.system.build.toplevel
+
+  check:
+    desc: Check the configuration for syntax errors
+    cmd: nix flake check
+
+  update:
+    desc: Update flake inputs
+    cmd: nix flake update
+
+  create-iso:
+    desc: Create installation ISO with embedded configuration
+    cmds:
+      - mkdir -p build
+      - nix build .#nixosConfigurations.media-center.config.system.build.isoImage -o build/media-center.iso
+
+  install:
+    desc: Install NixOS on target system (run from live USB)
+    cmd: ./scripts/install.sh
+
+  format-usb:
+    desc: Format USB stick for installation
+    cmd: ./scripts/format-usb.sh {{.USB_DEVICE}}
+    requires:
+      vars: [USB_DEVICE]
+
+  create-usb:
+    desc: Create bootable USB with configuration
+    cmd: ./scripts/create-usb.sh {{.USB_DEVICE}}
+    requires:
+      vars: [USB_DEVICE]
+    deps: [create-iso]

@@ -33,6 +33,12 @@
 - Remote control/wireless keyboard support
 - No desktop environment overhead
 
+## Power Management
+- Media center power state tied to TV power state via HDMI connection
+- Automatically wake/boot when TV is turned on (HDMI hotplug detection)
+- Automatically suspend/shutdown when TV is turned off (HDMI disconnect)
+- HDMI-CEC integration for enhanced TV control and power detection
+
 ## Installation Flow
 1. Boot from USB stick
 2. Run single install script
